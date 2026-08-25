@@ -1,0 +1,287 @@
+/* =========================================================
+   PORTFOLIO ROOT
+   ========================================================= */
+
+.portfolio {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: #050505;
+  color: #ffffff;
+}
+
+.portfolio-content {
+  width: 100%;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px;
+  pointer-events: none;
+}
+
+.navigation button {
+  pointer-events: auto;
+}
+
+.navigation-logo {
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  transition: color 0.3s ease;
+}
+
+.navigation-logo:hover {
+  color: #ffffff;
+}
+
+.navigation-links {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+
+.navigation-link {
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  transition: color 0.3s ease;
+}
+
+.navigation-link:hover {
+  color: #ffffff;
+}
+
+.navigation-discover {
+  position: relative;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  transition: color 0.3s ease;
+}
+
+.navigation-discover:hover {
+  color: #ffffff;
+}
+
+.navigation-discover-icon {
+  transition: transform 0.3s ease;
+}
+
+.navigation-discover:hover .navigation-discover-icon {
+  transform: translate(4px, 4px);
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+
+.custom-cursor-point,
+.custom-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-point {
+  z-index: 9999;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.custom-cursor-ring {
+  z-index: 9998;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+/* =========================================================
+   SHARED SECTION UTILITIES
+   ========================================================= */
+
+.section-dark {
+  position: relative;
+  overflow: hidden;
+  background: #080808;
+  color: #ffffff;
+}
+
+.section-black {
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+  color: #ffffff;
+}
+
+.section-number {
+  position: absolute;
+  right: 32px;
+  top: 48px;
+  color: rgba(255, 255, 255, 0.2);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+
+.section-container {
+  position: relative;
+  z-index: 10;
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+}
+
+.mono-label {
+  font-family: monospace;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.muted-strong {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
+
+.background-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.3) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.3) 1px,
+      transparent 1px
+    );
+  background-size: 60px 60px;
+}
+
+/* =========================================================
+   DISCOVERY OVERLAY
+   ========================================================= */
+
+.discovery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow-y: auto;
+  background: #000000;
+}
+
+.discovery-close {
+  position: fixed;
+  right: 24px;
+  top: 24px;
+  z-index: 300;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  transition: color 0.3s ease;
+}
+
+.discovery-close:hover {
+  color: #ffffff;
+}
+
+/* =========================================================
+   GENERAL LINKS / BUTTONS
+   ========================================================= */
+
+.portfolio a,
+.portfolio button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio button:focus-visible,
+.portfolio a:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 768px) {
+  .navigation {
+    padding: 24px 40px;
+  }
+
+  .navigation-links {
+    display: flex;
+  }
+
+  .section-number {
+    right: 64px;
+  }
+
+  .section-container {
+    width: min(100% - 96px, 1200px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navigation {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+
+  .section-container {
+    width: min(100% - 128px, 1200px);
+  }
+}
+
+/* =========================================================
+   TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-point,
+  .custom-cursor-ring {
+    display: none;
+  }
+}
